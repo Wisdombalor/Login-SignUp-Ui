@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    /* Colors */
+    --clr-primary: #5a83a6;
+    --clr-secondary: #f0f0f0; 
+    --clr-background: #fff; 
+    --clr-text-dark: #000;
+    --clr-border-light: #ccc;
+    --clr-shadow: rgba(0,0,0,0.4);
+    --clr-button-primary: rgba(81, 203, 238, 1);
+    --clr-button-hover: rgba(81, 203, 238, 0.8);
+    --clr-button-active: rgba(81, 203, 238, 0.4);
+    --clr-link-hover-bg: rgba(0,0,0,0.05);
+    --clr-link-active-bg: rgba(0,0,0,0.1);
+
+    /* Spacing & Sizing */
+    --space-half: 0.5rem;
+    --space-1: 1rem;
+    --space-1_5: 1.5rem;
+    --space-2: 2rem;
+    --space-3: 3rem;
+    --space-dot-4: 0.4rem;
+    --pad-input-y: 0.8rem;
+    --pad-link-x: 1.3rem;
+    
+    /* Font Sizes  */
+    --fs-h1: clamp(1.512rem, 1.2499rem + 1.1184vw, 2.592rem);
+    --fs-input: clamp(0.7292rem, 0.6028rem + 0.5394vw, 1.25rem);
+    --fs-p-small: clamp(0.6875rem, 1vw + 0.5rem, 0.9375rem);
+    --fs-button: clamp(0.8rem, 0.5rem + 0.4vw, 1.25rem);
+    --fs-link-small: 0.9rem;
+    --fs-icon-large: 1.3rem;
+
+    /* Radius */
+    --radius-sm: 0.5rem;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    font-family: "Montserrat", sans-serif;
+}
+.layout{
+    height: 100vh;
+    background-color: var(--clr-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+form{
+    background-color: var(--clr-secondary);
+    max-width: 600px;
+    min-height: 320px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-2);
+    row-gap: var(--space-1_5);
+    box-shadow: 5px 5px 10px var(--clr-shadow);
+    border-radius: var(--radius-sm);
+}
+form h1{
+    color: var(--clr-primary);
+    font-weight: 600;
+    font-size: var(--fs-h1);
+}
+.input-group{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-1);
+    width: 100%;
+}
+.input-group input{
+    padding: var(--pad-input-y) var(--space-1);
+    border: none;
+    outline: none;
+    font-size: var(--fs-input);
+    border-radius: 5px;
+    width: 100%;
+}
+.input-group input:focus{
+    border: 1px solid var(--clr-button-primary);
+}
+.actions{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: var(--space-1);
+    width: 100%;
+}
+.signup-login{
+    display: flex;
+   flex-direction: column;
+   row-gap: var(--space-half);
+   width: 100%;
+}
+.signup-login p{
+    font-size: var(--fs-p-small);
+    align-self: center;
+}
+.signup-login a{
+    text-decoration: none;
+    color: var(--clr-button-primary);
+    font-weight: 500;
+    cursor: pointer;
+}
+.signup-login a:hover{
+    color:  var(--clr-button-hover);
+}
+.signup-login button{
+    padding: var(--pad-input-y) var(--pad-link-x);
+    font-size: var(--fs-button);
+    border-radius: var(--radius-sm);
+    outline: none;
+    border: none;
+    font-weight: 700;
+    background-color:  var(--clr-button-primary);
+    cursor: pointer;
+    color: var(--clr-background);
+}
+.signup-login button:hover{
+    background-color:  var(--clr-button-hover);
+}
+.signup-login button:active{
+    background-color:  var(--clr-button-active);
+}
+.signup-login button:focus{
+    border: 1px solid var(--clr-text-dark);
+}
+.google-apple-link{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-half);
+    width: 100%;
+}
+.google-apple-link a{
+    text-decoration: none;
+    color: var(--clr-text-dark);
+    font-weight: 600;
+    border: 1px solid var(--clr-border-light);
+    padding: var(--pad-input-y) var(--pad-link-x);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: var(--space-half);
+     font-size: var(--fs-link-small);
+     column-gap: var(--space-dot-4);
+}
+.google-apple-link a:hover{
+    background-color: var(--clr-link-hover-bg);
+}
+.google-apple-link a:active{
+    background-color: var(--clr-link-active-bg);
+}
+.google-apple-link a i{
+    font-size: var(--space-1);
+}
+.google-apple-link a:last-child i{
+    font-size: var(--fs-icon-large);
+}
+/* RESPONSIVENESS */
+@media (max-width: 767px){
+   
+    form{
+        padding: var(--space-3) 0;
+        box-shadow: none;
+        height: 100vh;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+    
+   
+    .layout {
+        padding: 0 var(--space-half);
+    }
+}
+@media screen and (max-width:991px){
+    form{
+        box-shadow: none;
+        max-width: 100%;
+        height: 100vh;
+         justify-content: center;
+        align-items: flex-start;
+    }
+}
